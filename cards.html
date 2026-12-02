@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>卡牌数据库 - OPCGcharge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header data-nav></header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>卡牌数据库</h1>
+      <p>同一卡号的不同版本（普通版 / 平行版 / 特殊版）与不同语言，均为独立的卡牌记录。</p>
+    </div>
+
+    <div class="filters">
+      <input class="input grow" id="fSearch" type="text" placeholder="搜索卡牌名称 / 卡号 / 系列…">
+      <select class="select" id="fSet"></select>
+      <select class="select" id="fRarity"></select>
+      <select class="select" id="fVariant"></select>
+      <select class="select" id="fLanguage"></select>
+      <button class="btn btn-primary" id="btnAdd">＋ 新增卡牌</button>
+    </div>
+
+    <div class="card-grid" id="cardGrid"></div>
+  </main>
+
+  <footer>
+    <span class="f-brand">OPCGcharge</span>
+    <span class="f-note">卡牌数据库 · 数据存于 data/cards.json</span>
+    <span class="f-note">© 2026 OPCGcharge</span>
+  </footer>
+
+  <!-- 新增卡牌弹窗 -->
+  <div class="modal-backdrop" id="modal" style="display:none;">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>新增卡牌</h3>
+        <button class="close" id="modalClose" aria-label="关闭">✕</button>
+      </div>
+      <form id="cardForm">
+        <div class="form-grid">
+          <div class="field">
+            <label>卡牌名称 <span class="req">*</span></label>
+            <input class="input" id="cName" type="text" placeholder="例如 罗罗诺亚·索隆">
+          </div>
+          <div class="field">
+            <label>卡号 <span class="req">*</span></label>
+            <input class="input" id="cNumber" type="text" placeholder="例如 ST21-001">
+          </div>
+          <div class="field">
+            <label>语言</label>
+            <select class="select" id="cLanguage"></select>
+          </div>
+          <div class="field">
+            <label>系列</label>
+            <input class="input" id="cSet" type="text" placeholder="例如 ST-21">
+          </div>
+          <div class="field">
+            <label>稀有度</label>
+            <select class="select" id="cRarity"></select>
+          </div>
+          <div class="field">
+            <label>版本类型 <span class="req">*</span></label>
+            <select class="select" id="cVariant"></select>
+          </div>
+          <div class="field">
+            <label>画师（可选，人工确认）</label>
+            <input class="input" id="cIllustrator" type="text" placeholder="例如 Hokuyuu / Akira Kano">
+          </div>
+          <div class="field">
+            <label>版本特征（可选，人工确认）</label>
+            <input class="input" id="cVariantLabel" type="text" placeholder="例如 漫画背景 / 金背景 / 手配書">
+          </div>
+          <div class="field">
+            <label>版本确认状态</label>
+            <label style="display:flex; align-items:center; gap:6px; font-weight:400;">
+              <input id="cVariantUnresolved" type="checkbox"> 尚未确认具体版本
+            </label>
+          </div>
+          <div class="field full">
+            <label>卡牌图片（可选，JPG/PNG/WebP）</label>
+            <input class="input" id="cImage" type="file" accept="image/jpeg,image/png,image/webp">
+          </div>
+          <div class="field full">
+            <label>备注</label>
+            <textarea class="textarea" id="cNotes" placeholder="例如 平行版异画、会场限定等"></textarea>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; margin-top:20px; justify-content:flex-end;">
+          <button type="button" class="btn" id="modalCancel">取消</button>
+          <button type="submit" class="btn btn-primary" id="cSubmit">保存卡牌</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/schema.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cards.js"></script>
+</body>
+</html>

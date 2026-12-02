@@ -1,0 +1,17 @@
+services:
+  opcgcharge:
+    build: .
+    image: opcgcharge:latest
+    ports:
+      - "4173:4173"
+    environment:
+      PORT: "4173"
+      # 可选（SNKRDUNK 成交历史授权适配服务，未配置不影响挂牌采集）
+      # SNKRDUNK_HISTORY_ENDPOINT: ""
+      # SNKRDUNK_HISTORY_API_KEY: ""
+    volumes:
+      - opcgcharge-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  opcgcharge-data:

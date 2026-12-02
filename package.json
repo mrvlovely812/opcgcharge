@@ -1,0 +1,13 @@
+{
+  "name": "opcgcharge",
+  "version": "0.3.0",
+  "private": true,
+  "description": "OPCGcharge — 海贼王卡牌价格追踪（本地 Node 后端 + JSON 文件 + 本地 OCR，云端可选）",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "sharp": "^0.35.5",
+    "tesseract.js": "^7.0.0"
+  }
+}

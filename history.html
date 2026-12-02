@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>价格行情 - OPCGcharge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header data-nav></header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>价格行情</h1>
+      <p>曲线只读取真实数据库记录；不同版本、语言、评级、价格类型与币种严格分开，绝不混算。</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px;">
+      <div class="filters" style="margin-bottom:14px;">
+        <select class="select" id="hCard" style="min-width:280px; flex:1 1 280px; max-width:none;"></select>
+        <select class="select" id="hCondition"></select>
+        <select class="select" id="hPriceType"></select>
+        <select class="select" id="hMarket"></select>
+        <select class="select" id="hCurrency"></select>
+      </div>
+      <div class="range-row" id="hRange"></div>
+    </div>
+
+    <section class="panel" style="margin-bottom:18px;" aria-labelledby="crawlTitle">
+      <div class="board-title" id="crawlTitle" style="margin-bottom:8px;">按需价格采集</div>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.7;">
+        仅在点击按钮后发起采集。每个卡况（普通未评级 A / PSA 10 / PSA 9）最多保存最新 5 笔，自动去重。
+        カードラッシュ采集的是当前挂牌价（税込、非成交价）；SNKRDUNK 采集的是平台报告的成交历史。
+      </p>
+      <div class="filters" style="margin-bottom:10px;">
+        <button class="btn btn-primary" id="btnCrawlCardrush" type="button">采集 カードラッシュ 挂牌价</button>
+        <input class="input grow" id="crawlProductId" placeholder="SNKRDUNK 商品 ID，例如 871055" maxlength="40" autocomplete="off">
+        <button class="btn" id="btnCrawl" type="button">采集 SNKRDUNK 成交历史</button>
+      </div>
+      <div id="crawlStatus" class="hint" role="status" aria-live="polite">正在检查采集数据源配置…</div>
+    </section>
+
+    <div class="stats" id="hStats" style="margin-bottom:18px;"></div>
+
+    <div class="panel" style="margin-bottom:18px;">
+      <div class="board-title" style="margin-bottom:14px;">价格走势</div>
+      <div class="chart-box" id="hChart"></div>
+    </div>
+
+    <div class="panel">
+      <div class="board-title" style="margin-bottom:14px;">历史记录</div>
+      <div id="hTable"></div>
+    </div>
+  </main>
+
+  <footer>
+    <span class="f-brand">OPCGcharge</span>
+    <span class="f-note">价格历史 · 挂牌存于 data/price_records.json，成交存于 data/sold_records.json</span>
+    <span class="f-note">© 2026 OPCGcharge</span>
+  </footer>
+
+  <script src="js/schema.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

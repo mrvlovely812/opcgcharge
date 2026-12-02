@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>价格导入 - OPCGcharge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header data-nav></header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>价格导入</h1>
+      <p>上传价格截图 → OCR 识别 → 人工确认后入库；识别失败或服务不可用时，可随时改手动录入。</p>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="upload">截图上传</button>
+      <button class="tab" data-tab="manual">手动录入</button>
+    </div>
+
+    <!-- 截图上传 -->
+    <section id="panel-upload" style="margin-top:20px;">
+      <div class="upload-zone" id="uploadZone">
+        <b>拖拽截图到此处，或点击选择图片</b><br>
+        <span>支持 JPG / PNG / WebP，可多选；识别后需人工确认卡号、版本与价格</span>
+      </div>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+
+      <div class="ocr-bar">
+        <div class="field">
+          <label>识别语言</label>
+          <select class="select" id="ocrLangs">
+            <option value="jpn,eng">日语（日本卡店）</option>
+            <option value="chi_sim,eng">简体中文（中国平台）</option>
+            <option value="chi_tra,eng">繁体中文</option>
+            <option value="eng">英语</option>
+            <option value="jpn,chi_sim,eng">混合（日+简中）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>识别引擎</label>
+          <select class="select" id="ocrProvider">
+            <option value="local">本地 OCR（免费，默认）</option>
+            <option value="cloud">云端 OCR（需配置密钥）</option>
+          </select>
+        </div>
+        <button class="btn" id="runAllBtn" style="align-self:flex-end;">全部识别</button>
+      </div>
+
+      <div id="uploadList" style="margin-top:22px;"></div>
+    </section>
+
+    <!-- 手动录入 -->
+    <section id="panel-manual" style="margin-top:20px; display:none;">
+      <div class="panel">
+        <form id="manualForm" class="form-grid">
+          <div class="field full">
+            <label>卡牌 <span class="req">*</span></label>
+            <select class="select" id="mCard"></select>
+          </div>
+          <div class="field">
+            <label>价格 <span class="req">*</span></label>
+            <input class="input" id="mPrice" type="number" min="1" step="1" placeholder="例如 12800">
+          </div>
+          <div class="field">
+            <label>币种</label>
+            <select class="select" id="mCurrency"></select>
+          </div>
+          <div class="field">
+            <label>市场</label>
+            <select class="select" id="mMarket"></select>
+          </div>
+          <div class="field">
+            <label>价格类型</label>
+            <select class="select" id="mPriceType"></select>
+          </div>
+          <div class="field">
+            <label>卡况</label>
+            <select class="select" id="mCondition"></select>
+          </div>
+          <div class="field">
+            <label>来源卡店 <span class="req">*</span></label>
+            <input class="input" id="mSourceName" type="text" placeholder="例如 晴れる屋">
+          </div>
+          <div class="field">
+            <label>来源类型</label>
+            <select class="select" id="mSourceType"></select>
+          </div>
+          <div class="field">
+            <label>采集日期</label>
+            <input class="input" id="mDate" type="date">
+          </div>
+          <div class="field full">
+            <label>备注</label>
+            <textarea class="textarea" id="mNotes" placeholder="选填"></textarea>
+          </div>
+          <div class="field full" style="flex-direction:row;justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary" id="mSubmit">保存价格记录</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="f-brand">OPCGcharge</span>
+    <span class="f-note">价格导入 · 每条记录保留数据来源，历史价格不可覆盖</span>
+    <span class="f-note">© 2026 OPCGcharge</span>
+  </footer>
+
+  <!-- 图片放大灯箱 -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="关闭">×</button>
+    <img id="lightboxImg" alt="放大查看截图">
+  </div>
+
+  <script src="js/schema.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ocr.js"></script>
+  <script src="js/import.js"></script>
+</body>
+</html>

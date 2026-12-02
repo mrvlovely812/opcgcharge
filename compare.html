@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>市场对比 - OPCGcharge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header data-nav></header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>市场对比</h1>
+      <p>同一张卡（含版本 / 语言 / 评级）在日本与中国的价格对比。汇率需手动录入；未配置汇率时不做虚假换算。</p>
+    </div>
+
+    <!-- 控制区 -->
+    <div class="panel" style="margin-bottom:18px;">
+      <div class="filters" style="margin-bottom:14px;">
+        <select class="select" id="cpCard" style="min-width:280px; flex:1 1 280px; max-width:none;"></select>
+        <select class="select" id="cpCondition"></select>
+        <div class="currency-toggle" id="cpCurrency"></div>
+      </div>
+      <div class="range-row" id="cpRange"></div>
+    </div>
+
+    <!-- 汇率 -->
+    <div class="panel" style="margin-bottom:18px;">
+      <div class="board-title" style="margin-bottom:12px;">汇率</div>
+      <div class="rate-current" id="rateCurrent"></div>
+      <div class="rate-form">
+        <div class="field">
+          <label>汇率（1 人民币 = ？日元）</label>
+          <input class="input" id="rateValue" type="number" step="0.01" min="0.01" placeholder="例如 20.8">
+        </div>
+        <div class="field">
+          <label>汇率日期</label>
+          <input class="input" id="rateDate" type="date">
+        </div>
+        <div class="field">
+          <label>汇率来源</label>
+          <input class="input" id="rateSource" type="text" placeholder="例如 谷歌 / 银行牌价">
+        </div>
+        <button class="btn btn-primary" id="rateSave" style="align-self:flex-end;">保存汇率</button>
+      </div>
+    </div>
+
+    <!-- 中日价格差 -->
+    <div class="stats stats-5" id="cpDiff" style="margin-bottom:18px;"></div>
+
+    <!-- 价格分析 -->
+    <div class="panel" style="margin-bottom:18px;">
+      <div class="board-title" style="margin-bottom:12px;">价格分析</div>
+      <div id="cpAnalysis"></div>
+    </div>
+
+    <!-- 价格曲线 -->
+    <div class="panel" style="margin-bottom:18px;">
+      <div class="chart-head" style="margin-bottom:14px;">
+        <div class="board-title">价格曲线</div>
+        <div class="card-switch" id="cpCurve"></div>
+      </div>
+      <div class="chart-box" id="cpChart"></div>
+    </div>
+
+    <!-- 最近挂牌 / 成交 / 参考价 -->
+    <div class="panel">
+      <div class="board-title" style="margin-bottom:14px;">最近挂牌 / 成交 / 参考价</div>
+      <div id="cpRecent"></div>
+    </div>
+  </main>
+
+  <footer>
+    <span class="f-brand">OPCGcharge</span>
+    <span class="f-note">市场对比 · 数据存于 data/price_records.json · 汇率存于 data/exchange_rates.json</span>
+    <span class="f-note">© 2026 OPCGcharge</span>
+  </footer>
+
+  <script src="js/schema.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/compare.js"></script>
+</body>
+</html>

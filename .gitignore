@@ -1,0 +1,30 @@
+# 依赖
+node_modules/
+
+# OCR 语言包（首次运行时下载）
+data/tessdata/
+*.traineddata
+
+# 运行时数据（上传的截图、价格记录等用户数据）
+data/uploads/
+data/*.tmp
+
+# 环境配置（含密钥）
+.env
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 部署产物与运行时日志
+*.log
+
+# 运行时状态（不提交；部署时由服务端在持久卷上重建，仅 cards.json 作为种子入库）
+data/price_records.json
+data/listings.json
+data/crawl_tasks.json
+data/sold_records.json
+data/exchange_rates.json
+data/img-cache/
+data/tmp/
+data/backup-*/

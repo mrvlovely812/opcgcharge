@@ -1,0 +1,710 @@
+[
+  {
+    "id": "op08-003-normal-jp",
+    "number": "OP08-003",
+    "name": "イッシー20",
+    "set": "OP-08",
+    "rarity": "C",
+    "variant": "normal",
+    "search_number": "OP08-003",
+    "error": null,
+    "received": 1,
+    "matched": 1,
+    "saved": 1,
+    "by_grade": {
+      "nm": 1,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "イッシー20【C】{ OP08-003 }",
+        "number": "OP08-003",
+        "condition": "nm",
+        "price": 30,
+        "stock": 200,
+        "url": "https://www.cardrush-op.jp/product/4283"
+      }
+    ]
+  },
+  {
+    "id": "op13-006-normal-jp",
+    "number": "OP13-006",
+    "name": "ウープ・スラップ",
+    "set": "OP-13",
+    "rarity": "C",
+    "variant": "normal",
+    "search_number": "OP13-006",
+    "error": null,
+    "received": 1,
+    "matched": 1,
+    "saved": 1,
+    "by_grade": {
+      "nm": 1,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "ウープ・スラップ【C】{ OP13-006 }",
+        "number": "OP13-006",
+        "condition": "nm",
+        "price": 30,
+        "stock": 130,
+        "url": "https://www.cardrush-op.jp/product/9363"
+      }
+    ]
+  },
+  {
+    "id": "op11-003-normal-jp",
+    "number": "OP11-003",
+    "name": "ウソップ",
+    "set": "OP-11",
+    "rarity": "UC",
+    "variant": "normal",
+    "search_number": "OP11-003",
+    "error": null,
+    "received": 5,
+    "matched": 1,
+    "saved": 1,
+    "by_grade": {
+      "nm": 1,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "ウソップ【UC】{ OP11-003 }",
+        "number": "OP11-003",
+        "condition": "nm",
+        "price": 80,
+        "stock": 195,
+        "url": "https://www.cardrush-op.jp/product/7418"
+      }
+    ]
+  },
+  {
+    "id": "op16-002-normal-jp",
+    "number": "OP16-002",
+    "name": "イゾウ",
+    "set": "OP-16",
+    "rarity": "UC",
+    "variant": "normal",
+    "search_number": "OP16-002",
+    "error": null,
+    "received": 1,
+    "matched": 1,
+    "saved": 1,
+    "by_grade": {
+      "nm": 1,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "イゾウ【UC】{ OP16-002 }",
+        "number": "OP16-002",
+        "condition": "nm",
+        "price": 50,
+        "stock": 74,
+        "url": "https://www.cardrush-op.jp/product/13258"
+      }
+    ]
+  },
+  {
+    "id": "op04-002-normal-jp",
+    "number": "OP04-002",
+    "name": "イガラム",
+    "set": "OP-04",
+    "rarity": "R",
+    "variant": "normal",
+    "search_number": "OP04-002",
+    "error": null,
+    "received": 3,
+    "matched": 2,
+    "saved": 2,
+    "by_grade": {
+      "nm": 2,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "〔状態A-〕イガラム【R】{ OP04-002 }",
+        "number": "OP04-002",
+        "condition": "nm",
+        "price": 70,
+        "stock": 50,
+        "url": "https://www.cardrush-op.jp/product/11275"
+      },
+      {
+        "name": "イガラム【R】{ OP04-002 }",
+        "number": "OP04-002",
+        "condition": "nm",
+        "price": 80,
+        "stock": 156,
+        "url": "https://www.cardrush-op.jp/product/633"
+      }
+    ]
+  },
+  {
+    "id": "op17-003-normal-jp",
+    "number": "OP17-003",
+    "name": "イゾウ",
+    "set": "OP-17",
+    "rarity": "R",
+    "variant": "normal",
+    "search_number": "OP17-003",
+    "error": null,
+    "received": 2,
+    "matched": 1,
+    "saved": 1,
+    "by_grade": {
+      "nm": 1,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "イゾウ【R】{ OP17-003 }",
+        "number": "OP17-003",
+        "condition": "nm",
+        "price": 80,
+        "stock": 50,
+        "url": "https://www.cardrush-op.jp/product/14406"
+      }
+    ]
+  },
+  {
+    "id": "op14-015-p1-parallel-jp",
+    "number": "OP14-015_p1",
+    "name": "ロロノア・ゾロ",
+    "set": "OP-14",
+    "rarity": "R",
+    "variant": "parallel",
+    "search_number": "OP14-015",
+    "error": null,
+    "received": 6,
+    "matched": 2,
+    "saved": 2,
+    "by_grade": {
+      "nm": 2,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "〔状態A-〕ロロノア・ゾロ(パラレル/illust:PENEKOR)【R/P】{ OP14-015 }",
+        "number": "OP14-015",
+        "condition": "nm",
+        "price": 1500,
+        "stock": null,
+        "url": "https://www.cardrush-op.jp/product/10737"
+      },
+      {
+        "name": "ロロノア・ゾロ(パラレル/illust:PENEKOR)【R/P】{ OP14-015 }",
+        "number": "OP14-015",
+        "condition": "nm",
+        "price": 1580,
+        "stock": 1,
+        "url": "https://www.cardrush-op.jp/product/10651"
+      }
+    ]
+  },
+  {
+    "id": "op14-009-normal-jp",
+    "number": "OP14-009",
+    "name": "トラファルガー・ロー",
+    "set": "OP-14",
+    "rarity": "SR",
+    "variant": "normal",
+    "search_number": "OP14-009",
+    "error": null,
+    "received": 5,
+    "matched": 2,
+    "saved": 2,
+    "by_grade": {
+      "nm": 2,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "〔状態A-〕トラファルガー・ロー【SR】{ OP14-009 }",
+        "number": "OP14-009",
+        "condition": "nm",
+        "price": 100,
+        "stock": null,
+        "url": "https://www.cardrush-op.jp/product/10794"
+      },
+      {
+        "name": "トラファルガー・ロー【SR】{ OP14-009 }",
+        "number": "OP14-009",
+        "condition": "nm",
+        "price": 120,
+        "stock": 186,
+        "url": "https://www.cardrush-op.jp/product/10505"
+      }
+    ]
+  },
+  {
+    "id": "op15-007-normal-jp",
+    "number": "OP15-007",
+    "name": "ギン",
+    "set": "OP-15",
+    "rarity": "SR",
+    "variant": "normal",
+    "search_number": "OP15-007",
+    "error": null,
+    "received": 6,
+    "matched": 2,
+    "saved": 2,
+    "by_grade": {
+      "nm": 2,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "〔状態A-〕ギン【SR】{ OP15-007 }",
+        "number": "OP15-007",
+        "condition": "nm",
+        "price": 70,
+        "stock": null,
+        "url": "https://www.cardrush-op.jp/product/12286"
+      },
+      {
+        "name": "ギン【SR】{ OP15-007 }",
+        "number": "OP15-007",
+        "condition": "nm",
+        "price": 80,
+        "stock": 650,
+        "url": "https://www.cardrush-op.jp/product/12101"
+      }
+    ]
+  },
+  {
+    "id": "op04-013-p1-parallel-jp",
+    "number": "OP04-013_p1",
+    "name": "ペル",
+    "set": "OP-04",
+    "rarity": "SR",
+    "variant": "parallel",
+    "search_number": "OP04-013",
+    "error": null,
+    "received": 9,
+    "matched": 4,
+    "saved": 4,
+    "by_grade": {
+      "nm": 2,
+      "psa10": 1,
+      "psa9": 1
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "〔状態A-〕ペル(パラレル/illust:Denim2)【SR/P】{ OP04-013 }",
+        "number": "OP04-013",
+        "condition": "nm",
+        "price": 640,
+        "stock": 30,
+        "url": "https://www.cardrush-op.jp/product/1470"
+      },
+      {
+        "name": "ペル(パラレル/illust:Denim2)【SR/P】{ OP04-013 }",
+        "number": "OP04-013",
+        "condition": "nm",
+        "price": 680,
+        "stock": 8,
+        "url": "https://www.cardrush-op.jp/product/644"
+      },
+      {
+        "name": "〔PSA9鑑定済〕ペル(パラレル/illust:Denim2)【SR/P】{ OP04-013 }",
+        "number": "OP04-013",
+        "condition": "psa9",
+        "price": 980,
+        "stock": null,
+        "url": "https://www.cardrush-op.jp/product/3805"
+      },
+      {
+        "name": "〔PSA10鑑定済〕ペル(パラレル/illust:Denim2)【SR/P】{ OP04-013 }",
+        "number": "OP04-013",
+        "condition": "psa10",
+        "price": 10800,
+        "stock": null,
+        "url": "https://www.cardrush-op.jp/product/3628"
+      }
+    ]
+  },
+  {
+    "id": "eb03-061-normal-jp",
+    "number": "EB03-061",
+    "name": "ウタ",
+    "set": "EB-03",
+    "rarity": "SEC",
+    "variant": "normal",
+    "search_number": "EB03-061",
+    "error": null,
+    "received": 16,
+    "matched": 3,
+    "saved": 3,
+    "by_grade": {
+      "nm": 2,
+      "psa10": 1,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "〔状態A-〕ウタ【SEC】{ EB03-061 }",
+        "number": "EB03-061",
+        "condition": "nm",
+        "price": 450,
+        "stock": null,
+        "url": "https://www.cardrush-op.jp/product/10223"
+      },
+      {
+        "name": "ウタ【SEC】{ EB03-061 }",
+        "number": "EB03-061",
+        "condition": "nm",
+        "price": 480,
+        "stock": 69,
+        "url": "https://www.cardrush-op.jp/product/10153"
+      },
+      {
+        "name": "〔PSA10鑑定済〕ウタ【SEC】{ EB03-061 }",
+        "number": "EB03-061",
+        "condition": "psa10",
+        "price": 6980,
+        "stock": null,
+        "url": "https://www.cardrush-op.jp/product/13434"
+      }
+    ]
+  },
+  {
+    "id": "op07-118-p1-parallel-jp",
+    "number": "OP07-118_p1",
+    "name": "サボ",
+    "set": "OP-07",
+    "rarity": "SEC",
+    "variant": "parallel",
+    "search_number": "OP07-118",
+    "error": null,
+    "received": 22,
+    "matched": 3,
+    "saved": 3,
+    "by_grade": {
+      "nm": 2,
+      "psa10": 1,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "〔状態A-〕サボ(パラレル/illust:BISAI)【SEC/P】{ OP07-118 }",
+        "number": "OP07-118",
+        "condition": "nm",
+        "price": 380,
+        "stock": 2,
+        "url": "https://www.cardrush-op.jp/product/3421"
+      },
+      {
+        "name": "サボ(パラレル/illust:BISAI)【SEC/P】{ OP07-118 }",
+        "number": "OP07-118",
+        "condition": "nm",
+        "price": 580,
+        "stock": 29,
+        "url": "https://www.cardrush-op.jp/product/3358"
+      },
+      {
+        "name": "〔PSA10鑑定済〕サボ(パラレル/illust:BISAI)【SEC/P】{ OP07-118 }",
+        "number": "OP07-118",
+        "condition": "psa10",
+        "price": 8980,
+        "stock": null,
+        "url": "https://www.cardrush-op.jp/product/3975"
+      }
+    ]
+  },
+  {
+    "id": "op10-001-normal-jp",
+    "number": "OP10-001",
+    "name": "スモーカー",
+    "set": "OP-10",
+    "rarity": "L",
+    "variant": "normal",
+    "search_number": "OP10-001",
+    "error": null,
+    "received": 11,
+    "matched": 1,
+    "saved": 1,
+    "by_grade": {
+      "nm": 1,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "スモーカー【L】{ OP10-001 }",
+        "number": "OP10-001",
+        "condition": "nm",
+        "price": 50,
+        "stock": 106,
+        "url": "https://www.cardrush-op.jp/product/6385"
+      }
+    ]
+  },
+  {
+    "id": "op07-001-normal-jp",
+    "number": "OP07-001",
+    "name": "モンキー・D・ドラゴン",
+    "set": "OP-07",
+    "rarity": "L",
+    "variant": "normal",
+    "search_number": "OP07-001",
+    "error": null,
+    "received": 9,
+    "matched": 1,
+    "saved": 1,
+    "by_grade": {
+      "nm": 1,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "モンキー・D・ドラゴン【L】{ OP07-001 }",
+        "number": "OP07-001",
+        "condition": "nm",
+        "price": 50,
+        "stock": 100,
+        "url": "https://www.cardrush-op.jp/product/3225"
+      }
+    ]
+  },
+  {
+    "id": "op12-001-p1-parallel-jp",
+    "number": "OP12-001_p1",
+    "name": "シルバーズ・レイリー",
+    "set": "OP-12",
+    "rarity": "L",
+    "variant": "parallel",
+    "search_number": "OP12-001",
+    "error": null,
+    "received": 4,
+    "matched": 2,
+    "saved": 2,
+    "by_grade": {
+      "nm": 2,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "〔状態A-〕シルバーズ・レイリー(パラレル/illust:Anderson)【L/P】{ OP12-001 }",
+        "number": "OP12-001",
+        "condition": "nm",
+        "price": 1980,
+        "stock": 3,
+        "url": "https://www.cardrush-op.jp/product/8376"
+      },
+      {
+        "name": "シルバーズ・レイリー(パラレル/illust:Anderson)【L/P】{ OP12-001 }",
+        "number": "OP12-001",
+        "condition": "nm",
+        "price": 2380,
+        "stock": 18,
+        "url": "https://www.cardrush-op.jp/product/8301"
+      }
+    ]
+  },
+  {
+    "id": "op11-067-p2-parallel-jp",
+    "number": "OP11-067_p2",
+    "name": "シャーロット・カタクリ",
+    "set": "OP-11",
+    "rarity": "SP",
+    "variant": "parallel",
+    "search_number": "OP11-067",
+    "error": null,
+    "received": 19,
+    "matched": 3,
+    "saved": 3,
+    "by_grade": {
+      "nm": 2,
+      "psa10": 1,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "〔状態A-〕シャーロット・カタクリ(パラレル/SP/illust:Katsuo Tadano)【SP】{ OP11-067 [OP16]}",
+        "number": "OP11-067 [OP16]",
+        "condition": "nm",
+        "price": 5030,
+        "stock": 4,
+        "url": "https://www.cardrush-op.jp/product/13449"
+      },
+      {
+        "name": "シャーロット・カタクリ(パラレル/SP/illust:Katsuo Tadano)【SP】{ OP11-067 [OP16]}",
+        "number": "OP11-067 [OP16]",
+        "condition": "nm",
+        "price": 5480,
+        "stock": 15,
+        "url": "https://www.cardrush-op.jp/product/13385"
+      },
+      {
+        "name": "〔PSA10鑑定済〕シャーロット・カタクリ(パラレル/SP/illust:Katsuo Tadano)【SP】{ OP11-067 [OP16]}",
+        "number": "OP11-067 [OP16]",
+        "condition": "psa10",
+        "price": 14800,
+        "stock": null,
+        "url": "https://www.cardrush-op.jp/product/15376"
+      }
+    ]
+  },
+  {
+    "id": "eb02-028-p1-parallel-jp",
+    "number": "EB02-028_p1",
+    "name": "ポートガス・D・エース",
+    "set": "EB-02",
+    "rarity": "SP",
+    "variant": "parallel",
+    "search_number": "EB02-028",
+    "error": null,
+    "received": 8,
+    "matched": 3,
+    "saved": 3,
+    "by_grade": {
+      "nm": 2,
+      "psa10": 1,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "〔状態A-〕ポートガス・D・エース(パラレル/SP/キャラ背景)【SP】{ EB02-028 [OP13]}",
+        "number": "EB02-028 [OP13]",
+        "condition": "nm",
+        "price": 5480,
+        "stock": 2,
+        "url": "https://www.cardrush-op.jp/product/9599"
+      },
+      {
+        "name": "ポートガス・D・エース(パラレル/SP/キャラ背景)【SP】{ EB02-028 [OP13]}",
+        "number": "EB02-028 [OP13]",
+        "condition": "nm",
+        "price": 5980,
+        "stock": 26,
+        "url": "https://www.cardrush-op.jp/product/9494"
+      },
+      {
+        "name": "〔PSA10鑑定済〕ポートガス・D・エース(パラレル/SP/キャラ背景)【SP】{ EB02-028 [OP13]}",
+        "number": "EB02-028 [OP13]",
+        "condition": "psa10",
+        "price": 17800,
+        "stock": null,
+        "url": "https://www.cardrush-op.jp/product/11586"
+      }
+    ]
+  },
+  {
+    "id": "eb01-001-normal-jp",
+    "number": "EB01-001",
+    "name": "光月おでん",
+    "set": "EB-01",
+    "rarity": "L",
+    "variant": "normal",
+    "search_number": "EB01-001",
+    "error": null,
+    "received": 9,
+    "matched": 1,
+    "saved": 1,
+    "by_grade": {
+      "nm": 1,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "光月おでん【L】{ EB01-001 }",
+        "number": "EB01-001",
+        "condition": "nm",
+        "price": 50,
+        "stock": 40,
+        "url": "https://www.cardrush-op.jp/product/2964"
+      }
+    ]
+  },
+  {
+    "id": "op02-001-normal-jp",
+    "number": "OP02-001",
+    "name": "エドワード・ニューゲート",
+    "set": "OP-02",
+    "rarity": "L",
+    "variant": "normal",
+    "search_number": "OP02-001",
+    "error": null,
+    "received": 19,
+    "matched": 1,
+    "saved": 1,
+    "by_grade": {
+      "nm": 1,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "エドワード・ニューゲート【L】{ OP02-001 }",
+        "number": "OP02-001",
+        "condition": "nm",
+        "price": 120,
+        "stock": 1,
+        "url": "https://www.cardrush-op.jp/product/324"
+      }
+    ]
+  },
+  {
+    "id": "op05-001-normal-jp",
+    "number": "OP05-001",
+    "name": "サボ",
+    "set": "OP-05",
+    "rarity": "L",
+    "variant": "normal",
+    "search_number": "OP05-001",
+    "error": null,
+    "received": 12,
+    "matched": 1,
+    "saved": 1,
+    "by_grade": {
+      "nm": 1,
+      "psa10": 0,
+      "psa9": 0
+    },
+    "idempotent": true,
+    "candidates": [
+      {
+        "name": "サボ【L】{ OP05-001 }",
+        "number": "OP05-001",
+        "condition": "nm",
+        "price": 80,
+        "stock": 8,
+        "url": "https://www.cardrush-op.jp/product/780"
+      }
+    ]
+  }
+]

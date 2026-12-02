@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPCGcharge - 海贼王卡牌价格追踪</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ================= 顶部导航 ================= -->
+  <header class="nav">
+    <a class="brand" href="index.html">OPCG<span class="dot">charge</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">首页</a>
+      <a href="cards.html">卡牌数据库</a>
+      <a href="history.html">价格行情</a>
+      <a href="import.html">截图上传</a>
+      <a href="#" title="即将上线">我的收藏</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
+  </header>
+
+  <span id="top"></span>
+
+  <!-- ================= 主视觉 ================= -->
+  <section class="hero">
+    <div class="hero-meta">
+      <span class="pill">海贼王卡牌行情 · 周刊 VOL.001</span>
+      <span class="pill pill-live"><span class="live-dot"></span> LIVE</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="line">CARD</span>
+      <span class="line mark">MARKET</span>
+    </h1>
+    <p class="hero-sub">
+      海贼王卡牌价格追踪
+      <small>实时行情 · PSA 评级 · 历史价格走势 —— 一站式 One Piece Card Game 卡牌情报</small>
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="history.html">立即查看行情 →</a>
+      <a class="btn" href="import.html">上传价格截图</a>
+    </div>
+  </section>
+
+  <!-- ================= 荧光黄滚动条 ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- ================= 内容 ================= -->
+  <main class="container">
+
+    <!-- 统计 -->
+    <div class="section-title">
+      <h2>今日概览</h2>
+      <span class="meta">更新于 <span id="updateTime"></span></span>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="label">收藏卡牌数量</div>
+        <div class="value">128</div>
+        <div class="hint">本周新增 +12</div>
+      </div>
+      <div class="stat">
+        <div class="label">今日价格记录</div>
+        <div class="value">342</div>
+        <div class="hint">较昨日 +18%</div>
+      </div>
+      <div class="stat">
+        <div class="label">今日上涨卡牌</div>
+        <div class="value">87</div>
+        <div class="hint up">▲ 上涨</div>
+      </div>
+      <div class="stat">
+        <div class="label">今日下跌卡牌</div>
+        <div class="value">54</div>
+        <div class="hint down">▼ 下跌</div>
+      </div>
+    </div>
+
+    <!-- 走势图 + 涨跌榜 -->
+    <div class="grid">
+      <div class="panel">
+        <div class="chart-head">
+          <h2 style="font-family:var(--font-display);letter-spacing:.5px;text-transform:uppercase;font-size:24px;">热门卡牌价格走势</h2>
+          <div class="card-switch" id="cardSwitch"></div>
+        </div>
+        <div class="chart-price">
+          <span class="now" id="chartNow"></span>
+          <span class="delta up" id="chartDelta"></span>
+        </div>
+        <div class="chart-meta" id="chartMeta"></div>
+        <div class="chart-box" id="chartBox"></div>
+        <div class="range-row" id="rangeRow"></div>
+      </div>
+
+      <div class="board">
+        <div class="panel">
+          <div class="board-title">今日上涨</div>
+          <div class="board-list" id="risingList"></div>
+        </div>
+        <div class="panel">
+          <div class="board-title">今日下跌</div>
+          <div class="board-list" id="fallingList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 最近上传截图 -->
+    <div class="section-title">
+      <h2>最近上传的价格截图</h2>
+      <span class="meta">OCR 识别后待确认</span>
+    </div>
+    <div class="shots" id="shots"></div>
+
+  </main>
+
+  <footer>
+    <span class="f-brand">OPCGcharge</span>
+    <span class="f-note">海贼王卡牌价格与评级信息平台 · 数据仅供参考，非投资建议</span>
+    <span class="f-note">© 2026 OPCGcharge</span>
+  </footer>
+
+  <script>
+    /* ================= 模拟数据 ================= */
+    const CARDS = [
+      { id: 'OP01-001', short: '路飞', name: '蒙奇·D·路飞', en: 'Monkey D. Luffy', set: 'OP-01 罗曼斯·道恩', rarity: 'SEC', price: 15800, change: 12.4 },
+      { id: 'OP02-001', short: '索隆', name: '罗罗诺亚·索隆', en: 'Roronoa Zoro', set: 'OP-02 巅峰战争', rarity: 'SEC', price: 12600, change: 8.7 },
+      { id: 'OP04-001', short: '香克斯', name: '香克斯', en: 'Shanks', set: 'OP-04 四皇', rarity: 'SEC', price: 14200, change: -2.6 },
+      { id: 'OP01-016', short: '娜美', name: '娜美', en: 'Nami', set: 'OP-01 罗曼斯·道恩', rarity: 'SR', price: 4300, change: -3.2 },
+      { id: 'OP03-003', short: '罗', name: '特拉法尔加·罗', en: 'Trafalgar Law', set: 'OP-03 百兽', rarity: 'SR', price: 5100, change: 5.1 },
+      { id: 'OP02-022', short: '黄猿', name: '波鲁萨利诺·黄猿', en: 'Borsalino', set: 'OP-02 巅峰战争', rarity: 'R', price: 1800, change: -1.8 },
+    ];
+
+    const SCREENSHOTS = [
+      { file: 'IMG_20261116_1.jpg', time: '10:24', status: 'pending', label: '待确认' },
+      { file: 'IMG_20261116_2.jpg', time: '09:58', status: 'done', label: '已入库' },
+      { file: 'IMG_20261115_7.jpg', time: '22:41', status: 'done', label: '已入库' },
+      { file: 'IMG_20261115_3.jpg', time: '19:12', status: 'pending', label: '待确认' },
+    ];
+
+    /* ================= 工具 ================= */
+    function yen(n) { return '¥' + n.toLocaleString('ja-JP'); }
+    function fmtChange(c) {
+      const s = c > 0 ? '+' : '';
+      return s + c.toFixed(1) + '%';
+    }
+    function seeded(seed) {
+      let s = (seed % 2147483647) || 1;
+      return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    }
+
+    /* 生成价格序列（确定性，同一卡牌+区间稳定） */
+    function genSeries(card, days) {
+      const n = 48;
+      const rand = seeded(card.id.charCodeAt(0) * 1000 + days * 7 + card.price);
+      let cur = card.price / (1 + card.change / 100);
+      const arr = [];
+      for (let i = 0; i < n; i++) {
+        const drift = (card.price - cur) / (n - i) * 1.6;
+        const noise = (rand() - 0.5) * card.price * 0.05;
+        cur += drift + noise;
+        arr.push(Math.max(cur, card.price * 0.4));
+      }
+      arr[n - 1] = card.price;
+      return arr;
+    }
+
+    function smoothPath(pts) {
+      if (pts.length < 2) return '';
+      let d = 'M ' + pts[0].x.toFixed(2) + ' ' + pts[0].y.toFixed(2);
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1] || pts[i];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[i + 2] || p2;
+        const c1x = p1.x + (p2.x - p0.x) / 6;
+        const c1y = p1.y + (p2.y - p0.y) / 6;
+        const c2x = p2.x - (p3.x - p1.x) / 6;
+        const c2y = p2.y - (p3.y - p1.y) / 6;
+        d += ' C ' + c1x.toFixed(2) + ' ' + c1y.toFixed(2) + ', ' + c2x.toFixed(2) + ' ' + c2y.toFixed(2) + ', ' + p2.x.toFixed(2) + ' ' + p2.y.toFixed(2);
+      }
+      return d;
+    }
+
+    function daysLabel(days) {
+      const map = { 7: '7天', 30: '30天', 90: '90天', 180: '180天', 365: '1年' };
+      return map[days] || days + '天';
+    }
+
+    /* ================= 滚动条 ================= */
+    const TICKER_ITEMS = ['CARD PRICE TRACKER', 'MARKET WATCH', 'ONE PIECE CARD GAME'];
+    (function buildTicker() {
+      const track = document.getElementById('tickerTrack');
+      let html = '';
+      for (let rep = 0; rep < 2; rep++) {
+        for (let i = 0; i < TICKER_ITEMS.length; i++) {
+          html += '<span>' + TICKER_ITEMS[i] + '</span><i>•</i>';
+        }
+      }
+      track.innerHTML = html;
+    })();
+
+    /* ================= 涨跌榜 ================= */
+    function boardRow(card, idx, dir) {
+      const chg = card.change;
+      const cls = chg >= 0 ? 'up' : 'down';
+      const arrow = chg >= 0 ? '▲' : '▼';
+      return '' +
+        '<div class="row">' +
+          '<span class="rank">' + (idx + 1) + '</span>' +
+          '<span class="thumb">' + card.short.charAt(0) + '</span>' +
+          '<div class="info"><b>' + card.name + '</b><span>' + card.id + ' · ' + card.rarity + '</span></div>' +
+          '<div class="right"><div class="price">' + yen(card.price) + '</div>' +
+          '<div class="chg ' + cls + '">' + arrow + ' ' + fmtChange(chg) + '</div></div>' +
+        '</div>';
+    }
+    function renderBoards() {
+      const rising = CARDS.filter(c => c.change > 0).sort((a, b) => b.change - a.change);
+      const falling = CARDS.filter(c => c.change < 0).sort((a, b) => a.change - b.change);
+      document.getElementById('risingList').innerHTML = rising.map((c, i) => boardRow(c, i, 'up')).join('');
+      document.getElementById('fallingList').innerHTML = falling.map((c, i) => boardRow(c, i, 'down')).join('');
+    }
+
+    /* ================= 走势图 ================= */
+    const RANGES = [7, 30, 90, 180, 365];
+    let currentCard = CARDS[0];
+    let currentRange = 90;
+
+    function renderChart() {
+      const card = currentCard;
+      const data = genSeries(card, currentRange);
+      const W = 820, H = 300, padL = 8, padR = 10, padT = 28, padB = 26;
+      const min = Math.min.apply(null, data) * 0.985;
+      const max = Math.max.apply(null, data) * 1.015;
+      const x = i => padL + (W - padL - padR) * i / (data.length - 1);
+      const y = v => padT + (H - padT - padB) * (1 - (v - min) / (max - min));
+
+      const pts = data.map((v, i) => ({ x: x(i), y: y(v) }));
+      const line = smoothPath(pts);
+      const area = line + ' L ' + pts[pts.length - 1].x.toFixed(2) + ' ' + (H - padB) +
+        ' L ' + pts[0].x.toFixed(2) + ' ' + (H - padB) + ' Z';
+
+      let grid = '';
+      [0, 0.5, 1].forEach(t => {
+        const gy = padT + (H - padT - padB) * t;
+        grid += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy +
+          '" stroke="#201D1A" stroke-opacity="0.12" stroke-width="1.5" stroke-dasharray="4 6"/>';
+      });
+
+      const last = pts[pts.length - 1];
+      const svg = '' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="价格走势图">' +
+          grid +
+          '<path d="' + area + '" fill="#E8F52B" fill-opacity="0.30"/>' +
+          '<path d="' + line + '" fill="none" stroke="#201D1A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<circle cx="' + last.x + '" cy="' + last.y + '" r="7" fill="#E8F52B" stroke="#201D1A" stroke-width="3"/>' +
+          '<text x="' + padL + '" y="' + (padT - 10) + '" font-size="12" font-weight="800" fill="#201D1A" font-family="Archivo,sans-serif">' + yen(Math.round(max)) + '</text>' +
+          '<text x="' + padL + '" y="' + (H - 8) + '" font-size="12" font-weight="800" fill="#7A7268" font-family="Archivo,sans-serif">' + yen(Math.round(min)) + '</text>' +
+        '</svg>';
+      document.getElementById('chartBox').innerHTML = svg;
+
+      document.getElementById('chartNow').textContent = yen(card.price);
+      const delta = document.getElementById('chartDelta');
+      const up = card.change >= 0;
+      delta.textContent = (up ? '▲ ' : '▼ ') + fmtChange(card.change) + '（' + daysLabel(currentRange) + '）';
+      delta.className = 'delta ' + (up ? 'up' : 'down');
+      document.getElementById('chartMeta').textContent = card.name + ' · ' + card.id + ' · ' + card.set + ' · ' + card.rarity;
+
+      document.querySelectorAll('#cardSwitch .chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.id === card.id);
+      });
+      document.querySelectorAll('#rangeRow .range-btn').forEach(r => {
+        r.classList.toggle('active', Number(r.dataset.days) === currentRange);
+      });
+    }
+
+    function buildControls() {
+      const cs = document.getElementById('cardSwitch');
+      cs.innerHTML = CARDS.map(c =>
+        '<button class="chip" data-id="' + c.id + '">' + c.short + '</button>').join('');
+      cs.addEventListener('click', e => {
+        const b = e.target.closest('.chip');
+        if (!b) return;
+        currentCard = CARDS.find(c => c.id === b.dataset.id);
+        renderChart();
+      });
+
+      const rr = document.getElementById('rangeRow');
+      rr.innerHTML = RANGES.map(d =>
+        '<button class="range-btn" data-days="' + d + '">' + daysLabel(d) + '</button>').join('');
+      rr.addEventListener('click', e => {
+        const b = e.target.closest('.range-btn');
+        if (!b) return;
+        currentRange = Number(b.dataset.days);
+        renderChart();
+      });
+    }
+
+    /* ================= 最近截图 ================= */
+    function renderShots() {
+      const box = document.getElementById('shots');
+      box.innerHTML = SCREENSHOTS.map(s => {
+        const cls = s.status === 'pending' ? 'pending' : 'done';
+        return '' +
+          '<div class="shot">' +
+            '<div class="img">' + cardSilhouette() + '</div>' +
+            '<div class="body"><b>' + s.file + '</b><span>' + s.time + '</span>' +
+            '<span class="status ' + cls + '">' + s.label + '</span></div>' +
+          '</div>';
+      }).join('');
+    }
+    function cardSilhouette() {
+      return '' +
+        '<svg width="72" height="54" viewBox="0 0 72 54" aria-hidden="true">' +
+          '<rect x="8" y="3" width="56" height="48" rx="6" fill="#FFFCF7" stroke="#201D1A" stroke-width="2.5"/>' +
+          '<rect x="8" y="3" width="56" height="12" rx="6" fill="#201D1A"/>' +
+          '<circle cx="64" cy="9" r="4" fill="#E8F52B" stroke="#201D1A" stroke-width="1.5"/>' +
+          '<line x1="16" y1="26" x2="56" y2="26" stroke="#201D1A" stroke-width="2"/>' +
+          '<line x1="16" y1="34" x2="46" y2="34" stroke="#C9C1B5" stroke-width="2"/>' +
+          '<line x1="16" y1="42" x2="52" y2="42" stroke="#C9C1B5" stroke-width="2"/>' +
+        '</svg>';
+    }
+
+    /* ================= 更新时间 ================= */
+    function renderTime() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('updateTime').textContent = hh + ':' + mm;
+    }
+
+    /* ================= 移动端导航 ================= */
+    (function navToggle() {
+      const btn = document.getElementById('navToggle');
+      const links = document.getElementById('navLinks');
+      btn.addEventListener('click', () => links.classList.toggle('open'));
+      links.addEventListener('click', e => {
+        if (e.target.tagName === 'A') links.classList.remove('open');
+      });
+    })();
+
+    /* ================= 初始化 ================= */
+    buildControls();
+    renderBoards();
+    renderShots();
+    renderTime();
+    renderChart();
+  </script>
+</body>
+</html>

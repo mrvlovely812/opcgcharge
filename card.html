@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>卡牌详情 - OPCGcharge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header data-nav></header>
+
+  <main class="container">
+    <div class="page-head" id="head"></div>
+
+    <section class="panel" style="margin-bottom:18px;" aria-labelledby="fetchTitle">
+      <div class="board-title" id="fetchTitle" style="margin-bottom:10px;">获取价格</div>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.7;">
+        点击后主动获取カードラッシュ当前在售挂牌价（税込、非成交价）。所有卡牌（普通/平行/特殊）均可获取，
+        卡况支持 A（nm）/ PSA 9 / PSA 10。不自动批量采集、不接入 SNKRDUNK。
+      </p>
+      <div class="filters" style="margin-bottom:10px;">
+        <select class="select" id="fCondition" style="min-width:180px;">
+          <option value="nm">A（普通美品 / nm）</option>
+          <option value="psa9">PSA 9</option>
+          <option value="psa10">PSA 10</option>
+        </select>
+        <button class="btn btn-primary" id="btnFetch" type="button">获取价格</button>
+      </div>
+      <div id="fetchStatus" class="hint" role="status" aria-live="polite">准备就绪</div>
+    </section>
+
+    <div class="stats" id="fStats" style="margin-bottom:18px;"></div>
+
+    <section class="panel" style="margin-bottom:18px;">
+      <div class="board-title" style="margin-bottom:10px;">当前挂牌
+        <span style="float:right;font-size:13px;font-weight:400;">
+          <a href="#" id="linkHistory" class="chip">查看历史价格 →</a>
+        </span>
+      </div>
+      <div id="fListings"></div>
+    </section>
+
+    <section class="panel" style="margin-bottom:18px;" aria-labelledby="soldTitle">
+      <div class="board-title" id="soldTitle" style="margin-bottom:10px;">成交价格</div>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.7;">
+        正式成交（平台报告）与售出挂牌观察严格区分。A / PSA9 / PSA10 三列独立统计，最近价、均价、中位数只基于最近最多 5 笔，不同币种绝不混算。
+      </p>
+      <div class="stats stats-3" id="fSoldStats" style="margin-bottom:16px;"></div>
+      <div class="board-title" style="margin-bottom:10px;font-size:16px;">最近成交（≤ 5 笔）</div>
+      <div id="fSoldList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="f-brand">OPCGcharge</span>
+    <span class="f-note">卡牌详情 · 当前挂牌存于 data/listings.json，历史存于 data/price_records.json</span>
+    <span class="f-note">© 2026 OPCGcharge</span>
+  </footer>
+
+  <script src="js/schema.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/card.js"></script>
+</body>
+</html>
